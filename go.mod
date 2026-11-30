@@ -6,7 +6,7 @@ module github.com/metio/terraform-provider-git
 go 1.26.0
 
 require (
-	github.com/bmatcuk/doublestar/v4 v4.10.4
+	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/go-git/go-git/v5 v5.19.3
 	github.com/gruntwork-io/terratest v1.0.1
 	github.com/hashicorp/terraform-plugin-docs v0.25.0
