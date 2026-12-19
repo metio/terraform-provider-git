@@ -12,7 +12,7 @@ permissions:
 jobs:
   go:
     name: Golang
-    uses: metio/ci/.github/workflows/golang.yml@4606236fd6c0f96ed935768cdac76498c02f8c4e # 2026.12.7081219
+    uses: metio/ci/.github/workflows/golang.yml@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
     with:
       packages: . ./internal/...
       tags: testing
@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - id: toolchain
         name: Set up Toolchain
-        uses: metio/ci/breto@4606236fd6c0f96ed935768cdac76498c02f8c4e # 2026.12.7081219
+        uses: metio/ci/breto@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
         with:
           registries: github:metio/toolchains
       - id: generate_docs
