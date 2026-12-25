@@ -48,13 +48,14 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - macos-latest
           - windows-latest
           - ubuntu-latest
-    steps:
+    steps: &test-steps
       - id: checkout
         name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - id: setup_go
         name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
@@ -82,6 +83,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - id: setup_go
         name: Set up Go
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
@@ -112,3 +114,13 @@ jobs:
         run: |
           bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key)=\(.value.result)"')
           [ -z "$bad" ] || { echo "::error::$bad"; exit 1; }
+  # Verify leaves this job out of its needs: GitHub cancels a macOS job it cannot place on a hosted
+  # runner, and that must not block a merge. No other workflow runs the tests on macOS, and the
+  # release cross-compiles the darwin binaries on Linux, so a failure only macOS shows stops neither
+  # the merge nor the release: read this job's result before merging. It needs no other job, so it
+  # runs on every pull request and merge group whatever happens to the others.
+  test-macos:
+    name: Tests on macos-latest
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps: *test-steps
