@@ -16,7 +16,7 @@ jobs:
     # and with it test and terratest, which need it. Verify counts a skipped job as passed, because
     # the change already passed the full local gate before it was pushed.
     if: github.event_name == 'merge_group'
-    uses: metio/ci/.github/workflows/golang.yml@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
+    uses: metio/ci/.github/workflows/golang.yml@565374227e048644b1c83074c7ea61aa69b8185a # 2026.12.31133503
     with:
       packages: . ./internal/...
       tags: testing
@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
       - id: toolchain
         name: Set up Toolchain
-        uses: metio/ci/breto@07236db4ab0856cd25373ba97f526103b3a777ba # 2026.12.18203606
+        uses: metio/ci/breto@565374227e048644b1c83074c7ea61aa69b8185a # 2026.12.31133503
         with:
           registries: github:metio/toolchains
       - id: generate_docs
